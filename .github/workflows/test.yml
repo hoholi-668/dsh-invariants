@@ -1,0 +1,46 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: 单元测试
+        run: npm test
+
+      - name: CLI 冒烟（全绿场景）
+        run: |
+          mkdir -p /tmp/dsh-home/storages
+          cat > /tmp/dsh-home/storages/compact-ratio.json <<'JSON'
+          {"version":1,"ratios":{"s1":0.1},"retains":{"s1":10000}}
+          JSON
+          cat > /tmp/dsh-home/storages/workspace.json <<'JSON'
+          {"tables":{"workspaces":{"w1":{"title":"t","sessionIds":[]}}}}
+          JSON
+          echo '{"sessions":{"group:1":"s1"}}' > /tmp/sessions.json
+          node bin/dsh-doctor.mjs --home /tmp/dsh-home --sessions-json /tmp/sessions.json --window 1048576 --fixed-overhead 1000
+
+      - name: CLI 冒烟（缺比例应 exit 2）
+        run: |
+          cat > /tmp/dsh-home/storages/compact-ratio.json <<'JSON'
+          {"version":1,"ratios":{},"retains":{}}
+          JSON
+          set +e
+          node bin/dsh-doctor.mjs --home /tmp/dsh-home --sessions-json /tmp/sessions.json --window 1048576 --fixed-overhead 1000
+          code=$?
+          test "$code" -eq 2

@@ -1,0 +1,61 @@
+{
+  "name": "dsh-doctor",
+  "version": "0.1.0",
+  "description": "Read-only deployment doctor for DeepSeek Harness: checks session compaction config, dangling refs, session growth, memory caps and preset drift.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "doctor",
+    "invariants",
+    "health",
+    "compaction",
+    "context",
+    "session"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "dsh-doctor": "bin/dsh-doctor.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./lib/checks": "./lib/checks.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/checks.js",
+    "bin/dsh-doctor.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hoholi-668/dsh-doctor.git"
+  },
+  "homepage": "https://github.com/hoholi-668/dsh-doctor#readme",
+  "bugs": {
+    "url": "https://github.com/hoholi-668/dsh-doctor/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.3 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "doctor": "node bin/dsh-doctor.mjs"
+  }
+}

@@ -1,0 +1,9 @@
+# dsh-doctor — 只读部署体检（host 半侧）
+# 启动时跑一次，之后按 intervalMin 定时检查；只写日志，不修改任何文件。
+- insert:
+    - id: dsh-doctor
+      name: 'dsh-doctor'
+      config:
+        intervalMin: 10
+        window: 1048576
+        fixedOverhead: 50000
