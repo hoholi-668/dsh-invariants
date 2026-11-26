@@ -14,9 +14,10 @@ import {
 } from './lib/checks.js';
 
 const log = (ctx, level, msg) => {
-  try { ctx?.logger?.[level]?.(`[dsh-doctor] ${msg}`); }
-  catch { /* ignore */ }
-  if (!ctx?.logger) console.log(`[dsh-doctor] ${msg}`);
+  const line = `[dsh-doctor] ${msg}`;
+  try { ctx?.logger?.[level]?.(line); } catch { /* ignore */ }
+  // 同时写 stdout：DSH 的 logger 可能落到文件而不是 journal，排障时 journal 里也要能看到
+  console.log(line);
 };
 
 function runChecks(config = {}) {
@@ -103,3 +104,4 @@ export function apply(ctx, config = {}) {
   }
   return () => { if (timer) clearInterval(timer); };
 }
+
