@@ -1,5 +1,5 @@
 {
-  "name": "dsh-doctor",
+  "name": "dsh-invariants",
   "version": "0.1.0",
   "description": "Read-only deployment doctor for DeepSeek Harness: checks session compaction config, dangling refs, session growth, memory caps and preset drift.",
   "keywords": [
@@ -36,11 +36,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hoholi-668/dsh-doctor.git"
+    "url": "git+https://github.com/hoholi-668/dsh-invariants.git"
   },
-  "homepage": "https://github.com/hoholi-668/dsh-doctor#readme",
+  "homepage": "https://github.com/hoholi-668/dsh-invariants#readme",
   "bugs": {
-    "url": "https://github.com/hoholi-668/dsh-doctor/issues"
+    "url": "https://github.com/hoholi-668/dsh-invariants/issues"
   },
   "publishConfig": {
     "access": "public"
@@ -59,3 +59,4 @@
     "doctor": "node bin/dsh-doctor.mjs"
   }
 }
+

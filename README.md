@@ -1,6 +1,6 @@
-# dsh-doctor
+# dsh-invariants
 
-[![npm](https://img.shields.io/npm/v/dsh-doctor.svg)](https://www.npmjs.com/package/dsh-doctor)
+[![npm](https://img.shields.io/npm/v/dsh-invariants.svg)](https://www.npmjs.com/package/dsh-invariants)
 [![license](https://img.shields.io/badge/license-MIT-263146?style=flat-square)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-4b6fff?style=flat-square)](https://nodejs.org)
 [![dsh](https://img.shields.io/badge/dsh-0.2.x-8a2be2?style=flat-square)](https://github.com/deepseek-ai)
@@ -32,7 +32,7 @@ break long-running DSH setups — and only warns, never edits your files.
 
 ```bash
 # as a plugin in your DSH profile
-dsh plugin --profile <name> add dsh-doctor
+dsh plugin --profile <name> add dsh-invariants
 
 # or just run the CLI (no install needed for a one-off check)
 npx dsh-doctor --home ~/.dsh --sessions-json /path/to/state/sessions.json
@@ -129,7 +129,7 @@ MIT © 2026 HOHOLI
 ### 安装
 
 ```bash
-dsh plugin --profile <name> add dsh-doctor
+dsh plugin --profile <name> add dsh-invariants
 # 或临时跑一次
 npx dsh-doctor --home ~/.dsh
 ```
@@ -173,3 +173,4 @@ dsh-doctor --home ~/.dsh \
 ### 许可
 
 MIT © 2026 HOHOLI
+
