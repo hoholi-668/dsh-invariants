@@ -70,7 +70,7 @@ const results = [
   ...checkCompaction({ mappings, ratios: cr.ratios, retains: cr.retains }, { window: WINDOW, fixedOverhead: FIXED }),
   ...checkDanglingRefs({ workspaces: ws?.tables?.workspaces, sessionExists }),
   ...checkSessionSizes({ mappings, sizeMbOf, maxMb }),
-  ...checkUncoveredSessions({ sessions: collectSessions(), ratios: cr.ratios }),
+  ...checkUncoveredSessions({ sessions: collectSessions(), ratios: cr.ratios, archived: ws?.global?.archivedSessionIds }),
 ];
 
 if (SERVICE) {
@@ -102,4 +102,5 @@ if (JSON_OUT) {
   if (ok) console.log('  ✓ 全部检查通过');
 }
 process.exit(errors.length ? 2 : warnings.length ? 1 : 0);
+
 

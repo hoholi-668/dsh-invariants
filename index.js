@@ -69,7 +69,7 @@ function runChecks(config = {}) {
     ...checkCompaction({ mappings, ratios: cr.ratios, retains: cr.retains }, { window, fixedOverhead }),
     ...checkDanglingRefs({ workspaces: ws?.tables?.workspaces, sessionExists }),
     ...checkSessionSizes({ mappings, sizeMbOf, maxMb }),
-    ...checkUncoveredSessions({ sessions: collectSessions(), ratios: cr.ratios }),
+    ...checkUncoveredSessions({ sessions: collectSessions(), ratios: cr.ratios, archived: ws?.global?.archivedSessionIds }),
   ];
 
   if (config.service) {
@@ -121,5 +121,6 @@ export function apply(ctx, config = {}) {
   }
   return () => { if (timer) clearInterval(timer); };
 }
+
 
 

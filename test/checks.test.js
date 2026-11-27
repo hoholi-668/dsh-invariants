@@ -77,10 +77,12 @@ test('summarize 汇总', () => {
 
 test('有体积但缺比例的会话 → warn', () => {
   const r = checkUncoveredSessions({
-    sessions: [{ id: 'big', sizeMb: 5.2 }, { id: 'small', sizeMb: 0.1 }, { id: 'covered', sizeMb: 3 }],
+    sessions: [{ id: 'big', sizeMb: 5.2 }, { id: 'small', sizeMb: 0.1 }, { id: 'covered', sizeMb: 3 }, { id: 'archived-one', sizeMb: 30 }],
     ratios: { covered: 0.15 },
+    archived: ['archived-one'],
   });
   assert.equal(r.length, 1);
   assert.equal(r[0].code, 'UNCOVERED_SESSION');
   assert.match(r[0].detail, /big/);
 });
+

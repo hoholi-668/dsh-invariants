@@ -1,6 +1,6 @@
 {
   "name": "dsh-invariants",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Read-only deployment doctor for DeepSeek Harness: checks session compaction config, dangling refs, session growth, memory caps and preset drift.",
   "keywords": [
     "dsh",
