@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   checkCompaction, checkDanglingRefs, checkSessionSizes,
-  checkMemoryCap, checkPresetDrift, summarize,
+  checkMemoryCap, checkPresetDrift, checkUncoveredSessions, summarize,
 } from '../lib/checks.js';
 
 const mappings = { 'group:1': 'session-a', 'private:2': 'session-b' };
@@ -75,3 +75,12 @@ test('summarize 汇总', () => {
   assert.equal(s.ok, false);
 });
 
+test('有体积但缺比例的会话 → warn', () => {
+  const r = checkUncoveredSessions({
+    sessions: [{ id: 'big', sizeMb: 5.2 }, { id: 'small', sizeMb: 0.1 }, { id: 'covered', sizeMb: 3 }],
+    ratios: { covered: 0.15 },
+  });
+  assert.equal(r.length, 1);
+  assert.equal(r[0].code, 'UNCOVERED_SESSION');
+  assert.match(r[0].detail, /big/);
+});

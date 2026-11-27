@@ -24,6 +24,7 @@ break long-running DSH setups — and only warns, never edits your files.
 | `retainTokens > 30% of threshold` | `RETAIN_TOO_HIGH` | warn | Leaves no room for new turns between compactions |
 | Threshold below fixed overhead | `THRESHOLD_BELOW_FIXED` | warn | Compaction fires every turn (thrash) — cost goes up, replies get slower |
 | Session file near rotation limit | `SESSION_NEAR_ROTATE` | warn | Rotation can happen mid-conversation |
+| Session with size but no compaction ratio | `UNCOVERED_SESSION` | warn | Internal/background sessions silently use the high default ratio |
 | Workspace references a missing session dir | `DANGLING_SESSION_REF` | error | DSH reports a corrupt session log and `sessionController` may fail to start |
 | `MemoryMax` too tight for the V8 heap | `MEMORY_CAP_TOO_TIGHT` | warn | Node aborts with `JavaScript heap out of memory` in a restart loop |
 | Preset source ≠ generated patch | `PRESET_DRIFT` | warn | You edited the generated file instead of the source |
@@ -173,4 +174,5 @@ dsh-doctor --home ~/.dsh \
 ### 许可
 
 MIT © 2026 HOHOLI
+
 

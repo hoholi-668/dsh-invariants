@@ -10,7 +10,7 @@ import os from 'node:os';
 import { execSync } from 'node:child_process';
 import {
   checkCompaction, checkDanglingRefs, checkSessionSizes,
-  checkMemoryCap, checkPresetDrift, summarize, DEFAULTS,
+  checkMemoryCap, checkPresetDrift, checkUncoveredSessions, summarize, DEFAULTS,
 } from './lib/checks.js';
 
 const log = (ctx, level, msg) => {
@@ -49,10 +49,27 @@ function runChecks(config = {}) {
     return NaN;
   };
 
+
+  const collectSessions = () => {
+    if (!fs.existsSync(SESSIONS_DIR)) return [];
+    const out = [];
+    for (const d of fs.readdirSync(SESSIONS_DIR, { withFileTypes: true })) {
+      if (!d.isDirectory()) continue;
+      const wsDir = path.join(SESSIONS_DIR, d.name);
+      for (const s of fs.readdirSync(wsDir, { withFileTypes: true })) {
+        if (!s.isDirectory()) continue;
+        const f2 = path.join(wsDir, s.name, 'session.v4.jsonl.zstd');
+        if (!fs.existsSync(f2)) continue;
+        out.push({ id: s.name, sizeMb: fs.statSync(f2).size / 1048576 });
+      }
+    }
+    return out;
+  };
   const results = [
     ...checkCompaction({ mappings, ratios: cr.ratios, retains: cr.retains }, { window, fixedOverhead }),
     ...checkDanglingRefs({ workspaces: ws?.tables?.workspaces, sessionExists }),
     ...checkSessionSizes({ mappings, sizeMbOf, maxMb }),
+    ...checkUncoveredSessions({ sessions: collectSessions(), ratios: cr.ratios }),
   ];
 
   if (config.service) {
@@ -104,4 +121,5 @@ export function apply(ctx, config = {}) {
   }
   return () => { if (timer) clearInterval(timer); };
 }
+
 
